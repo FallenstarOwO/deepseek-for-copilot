@@ -52,6 +52,7 @@
 | `baseUrl` | `https://api.deepseek.com` | API 端点，可指向自托管/代理。**仅用户（machine）级生效**：工作区设置被忽略，防止恶意仓库把 Key 引向第三方 |
 | `requestHeaders` | `{}` | 自定义请求头，同样**仅用户级生效**。[说明](https://github.com/Vizards/deepseek-v4-for-copilot/blob/main/docs/settings/request-headers.zh.md) |
 | `maxTokens` | `0` | 最大输出 Token（`0` = API 默认），可用于成本控制 |
+| `userId` | *(未设置)* | 可选的终端用户 ID，作为 `user_id` 放入聊天补全请求体。DeepSeek 用它做内容安全审核、KVCache 隔离和用户调度隔离；也会发送到自定义主聊天端点（可能不支持），独立的视觉代理不会继承。请勿包含个人隐私信息——[详情](https://api-docs.deepseek.com/quick_start/rate_limit) |
 | `modelIdOverrides` | 官方 ID 映射 | 各模型入口对应的 API 模型 ID，仅在兼容第三方 API 时修改 |
 | `debugMode` | `minimal` | `minimal` 仅上报用量；`metadata` 输出隐私安全日志；`verbose` 把完整请求写入磁盘（**含敏感提示词**） |
 | `experimental.stabilizeToolList` | `false` | 稳定 `tools` 列表以提高缓存命中；工具定义增多会增加 input tokens，64 个以内通常无需开启 |

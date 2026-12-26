@@ -52,6 +52,7 @@ All keys are prefixed with `deepseek-copilot.`.
 | `baseUrl` | `https://api.deepseek.com` | API endpoint for self-hosted or proxied deployments. **User (machine) scope only** — workspace settings are ignored so a malicious repository cannot redirect your API key |
 | `requestHeaders` | `{}` | Custom request headers, also **user scope only**. [Guide](https://github.com/Vizards/deepseek-v4-for-copilot/blob/main/docs/settings/request-headers.en.md) |
 | `maxTokens` | `0` | Max output tokens (`0` = API default). Useful for cost control |
+| `userId` | *(unset)* | Optional `user_id` in chat completion request bodies. DeepSeek uses it for content-safety review, KVCache isolation, and per-user scheduling isolation. Also sent to custom main chat endpoints, which may not support it; the separate Vision Proxy does not inherit it. Do not include personal information — [details](https://api-docs.deepseek.com/quick_start/rate_limit) |
 | `modelIdOverrides` | official ID map | API model IDs sent for each model entry; change only for compatible third-party APIs |
 | `debugMode` | `minimal` | `minimal` reports usage only; `metadata` logs privacy-safe diagnostics; `verbose` writes full request dumps to disk (**contains sensitive prompt text**) |
 | `experimental.stabilizeToolList` | `false` | Stabilizes the `tools` list to improve cache hits; more function definitions increase input tokens. Usually unnecessary with 64 or fewer tools |

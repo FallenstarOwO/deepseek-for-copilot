@@ -117,6 +117,7 @@ export interface CacheTraceSnapshot {
 	fingerprint: string;
 	requestKind: RequestKind;
 	model: string;
+	userId?: string;
 	cacheTraceKey: string;
 	redactedComparisonInput: string;
 	requiresReasoningContent: boolean;
@@ -335,6 +336,11 @@ class DefaultCacheDiagnosticsRecorder implements CacheDiagnosticsRecorder {
 			options.inputMessages,
 			requestKind,
 		);
+		const partitionChanged =
+			this.lastCacheTrace !== undefined && this.lastCacheTrace.userId !== cacheTrace.userId;
+		if (partitionChanged) {
+			this.clearCacheTraces();
+		}
 		const previousCacheTrace = this.previousCacheTraces.get(getCacheTraceStoreKey(cacheTrace));
 		const previousImmediateCacheTrace = this.lastCacheTrace;
 		const previousScopedCacheTrace = this.lastCacheTracesByScope.get(
@@ -384,6 +390,14 @@ class DefaultCacheDiagnosticsRecorder implements CacheDiagnosticsRecorder {
 					` deepseekMessages=${options.request.messages.length}`,
 			),
 		);
+		if (partitionChanged) {
+			logger.info(
+				formatRequestLogLine(
+					requestKind,
+					`[cache-trace #${requestId}] comparisonBaselineReset reason=userIdChanged`,
+				),
+			);
+		}
 		const hostPromptTrace = summarizeHostPromptTrace(options.inputMessages);
 		if (shouldLogHostPromptTrace(hostPromptTrace)) {
 			logger.info(
@@ -560,7 +574,7 @@ function getCacheTraceStoreKey(snapshot: CacheTraceSnapshot): string {
 }
 
 function getCacheTraceScopeKey(snapshot: CacheTraceSnapshot): string {
-	return `${snapshot.requestKind}:${snapshot.model}:${snapshot.toolsHash}`;
+	return `${snapshot.requestKind}:${snapshot.userId ?? ''}:${snapshot.model}:${snapshot.toolsHash}`;
 }
 
 class ActiveCacheDiagnosticsRun implements CacheDiagnosticsRun {
@@ -989,11 +1003,13 @@ export function createCacheTraceSnapshot(
 		toolSummaries,
 	);
 
+	const partitionKey = request.user_id ? `:${request.user_id}` : '';
 	return {
 		fingerprint: hashString(redactedComparisonInput),
 		requestKind,
 		model: request.model,
-		cacheTraceKey: hashString(`${request.model}:${firstMessage?.hash ?? 'empty'}`),
+		userId: request.user_id,
+		cacheTraceKey: hashString(`${request.model}${partitionKey}:${firstMessage?.hash ?? 'empty'}`),
 		redactedComparisonInput,
 		requiresReasoningContent: request.thinking?.type === 'enabled',
 		inputAssistantSummaries: summarizeInputAssistantMessages(inputMessages),
@@ -1011,6 +1027,7 @@ function createRedactedComparisonInput(
 ): string {
 	return stableStringify({
 		model: request.model,
+		...(request.user_id ? { user_id: request.user_id } : {}),
 		tool_choice: request.tool_choice ?? null,
 		thinking: request.thinking ?? null,
 		reasoning_effort: request.reasoning_effort ?? null,
@@ -1023,7 +1040,7 @@ export function compareCacheTraceSnapshots(
 	previous: CacheTraceSnapshot | undefined,
 	current: CacheTraceSnapshot,
 ): CacheTraceComparison | undefined {
-	if (!previous) {
+	if (!previous || previous.userId !== current.userId) {
 		return undefined;
 	}
 

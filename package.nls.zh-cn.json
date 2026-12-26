@@ -19,6 +19,8 @@
   "deepseek-copilot.config.baseUrl.description": "DeepSeek API 基础 URL，默认为官方 DeepSeek API 端点。[恢复默认](command:deepseek-copilot.resetBaseUrl)\n\n[设置／更新 API Key](command:deepseek-copilot.setApiKey) · [清除 API Key](command:deepseek-copilot.clearApiKey)",
   "deepseek-copilot.config.requestHeaders.description": "聊天补全请求的自定义请求头。[了解更多](https://github.com/Vizards/deepseek-v4-for-copilot/blob/main/docs/settings/request-headers.zh.md)。",
   "deepseek-copilot.config.maxTokens.description": "每次请求的最大输出 Token 数，设为 0 时使用 API 默认值，可用于控制成本。",
+  "deepseek-copilot.config.userId.description": "可选的终端用户 ID，会作为 `user_id` 放入聊天补全请求体。DeepSeek 用它进行内容安全审核、KVCache 隔离和用户调度隔离。该值也会发送到自定义主聊天端点（`deepseek-copilot.baseUrl`），这些端点可能不支持此字段；独立的视觉代理不会自动继承此设置。请勿包含个人隐私信息。留空则不发送。[了解更多](https://api-docs.deepseek.com/quick_start/rate_limit)",
+  "deepseek-copilot.config.userId.patternError": "只能使用字母、数字、`_` 和 `-`（最多 512 个字符）。",
   "deepseek-copilot.config.statusBar.balance.enabled.description": "在状态栏显示 DeepSeek 账户余额，点击立即刷新。余额查询本身免费；未配置 API Key 或当前端点不支持余额查询时，状态栏条目会自动隐藏。完整面板请使用 \"DeepSeek: 查询余额\" 命令打开。",
   "deepseek-copilot.config.statusBar.balance.refreshIntervalMinutes.description": "状态栏余额的自动刷新间隔（分钟），最小 5。",
   "deepseek-copilot.config.webTools.search.enabled.description": "启用 DeepSeek 官方**网页搜索**工具（`#deepseekSearch`）。关闭后该工具会从 Copilot Chat 工具列表中隐藏，无法被调用。每次成功搜索请求都会计费。",
