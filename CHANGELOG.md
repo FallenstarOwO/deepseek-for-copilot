@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.1](https://github.com/FallenstarOwO/deepseek-for-copilot/compare/v1.2.0...v1.2.1) (2026-12-26)
+
+
+### Features
+
+* **provider:** support optional user_id for chat completions ([b79bcf1](https://github.com/FallenstarOwO/deepseek-for-copilot/commit/b79bcf1a9d13041f823f95c790af93e3cc8073db)), synced from upstream [Vizards/deepseek-v4-for-copilot#320](https://github.com/Vizards/deepseek-v4-for-copilot/issues/320)
+
+
+### Miscellaneous
+
+* release 1.2.1
+
 ## [1.2.0](https://github.com/FallenstarOwO/deepseek-for-copilot/compare/v1.1.4...v1.2.0) (2026-11-26)
 
 
